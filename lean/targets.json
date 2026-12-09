@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-201042-EBE1-MiskaUlasLargestCoordinateBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 4$, every nondecreasing tuple $X_n=(x_1,\\ldots,x_n)$ of positive integers, and every $m\\in\\mathbb{N}$ satisfying $m=\\sigma_3(X_n)=\\sigma_n(X_n)$, the largest coordinate satisfies\n\n$$\nx_n \\le \\frac{27n^4-190n^3+471n^2-500n+216}{12}.\n$$",
+          "title": "Miska–Ulas Conjecture 4.8 on the largest coordinate",
+          "value": "The quartic bounds every coordinate of a positive integer solution of $\\sigma_3(X_n)=\\sigma_n(X_n)$ and gives a finite search range at each fixed length."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 4$、每个由正整数组成的非降元组 $X_n=(x_1,\\ldots,x_n)$，若 $m\\in\\mathbb{N}$ 满足 $m=\\sigma_3(X_n)=\\sigma_n(X_n)$，则最大坐标满足\n\n$$\nx_n \\le \\frac{27n^4-190n^3+471n^2-500n+216}{12}.\n$$",
+          "title": "Miska–Ulas 猜想 4.8 的最大坐标上界",
+          "value": "这一四次多项式约束了 $\\sigma_3(X_n)=\\sigma_n(X_n)$ 正整数解的所有坐标，从而在每个固定长度下给出有限的搜索范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Piotr Miska",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2203.03942v1, §4, p. 16, Conjecture 4.8, the second inequality (after “and”). See §1, pp. 1–2 for the tuple notation and ordering convention.",
+        "path": "README.md",
+        "prior_credit": "Piotr Miska and Maciej Ulas proposed the coordinate bound in Conjecture 4.8 of the 2022 preprint. The cited TrureTuring theorem proves the second inequality for every order and every tuple in the stated range.",
+        "revision": "e5c69c27d901bdd9f60e72c4e8a59565ea520222",
+        "sha256": "85235f35abeaf1fdc5c0173c7b2fc77ee3d180408ad21842e673fb75cce4975d"
+      },
+      "state": "preparing",
+      "target_digest": "4374eb926468bde1656414287f3f1dda29259f955e36913d3eff819428f4e84d"
+    }
+  }
 }
