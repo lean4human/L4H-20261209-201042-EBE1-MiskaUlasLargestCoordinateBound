@@ -24,6 +24,30 @@
           "value": "这一四次多项式约束了 $\\sigma_3(X_n)=\\sigma_n(X_n)$ 正整数解的所有坐标，从而在每个固定长度下给出有限的搜索范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum length four is included and produces a valid index n − 1. Equal adjacent entries are allowed. Exact rational arithmetic preserves the signed quartic and its divisor twelve.",
+        "correspondence": {
+          "conclusion": "The last coordinate at index n − 1, cast to ℚ, is bounded above by one twelfth of the quartic with coefficients 27, −190, 471, −500 and 216.",
+          "correspondence": "The decoded English and Chinese fields share all ten rendered formulas in the inspected fields per language. The manuscript matches the English fields exactly and the Lean statement matches the frozen target bytes.",
+          "definitions": "The elementary symmetric sum is defined by strictly increasing indices on p. 1. The order convention on p. 2 makes xₙ the largest coordinate; Fin n with Monotone X implements that convention.",
+          "hypotheses": "The target universally quantifies lengths n ≥ 4, positive nondecreasing natural-valued tuples and m in ℕ, and assumes both equalities defining the common value.",
+          "reviewer": "site-review-y_sE0AbfVl1YgQIIPTYonJ7tIl2k5UBNiQibBalkT34",
+          "scope": "This registration is the second inequality only, as identified in the title and reference locator. The first inequality has the separate product-bound problem L4H-20261209-201042-1E8C-MiskaUlasConjecture48ProductBound.",
+          "source_statement": "arXiv:2203.03942v1, p. 16, Conjecture 4.8 after “and” states the quartic upper bound on xₙ, with n ≥ 4 and m = σ₃(Xₙ) = σₙ(Xₙ)."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.MvPolynomial.Symmetric.Defs and Mathlib.Tactic. The separately submitted solution imports the pinned upstream module and directly applies largest_coordinate_le.",
+        "domains": "The paper defines N as nonnegative integers and N+ as positive integers. Lean uses ℕ for n, m and coordinates, with the length and pointwise positivity hypotheses, and ℚ for the exact upper bound.",
+        "evidence": {
+          "audit_sha256": "127c6a383da070502687fb002f72c4c7d20caf225140999ab9c5163192ded495",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f74abfb9a3b88e930d7b1f474a10fa6a7af647e945582fb19df0a6a761af5ac"
+        },
+        "nonvacuity": "At n = 4, X = (4,4,4,4), m = 256, the triple-product sum and full product both equal 256. This satisfies the target assumptions and the quartic is 42.",
+        "preparer": "site-publication-e5c69c27d901bdd9f60e72c4e8a59565ea520222",
+        "reviewer": "site-review-y_sE0AbfVl1YgQIIPTYonJ7tIl2k5UBNiQibBalkT34",
+        "source_sha256": "85235f35abeaf1fdc5c0173c7b2fc77ee3d180408ad21842e673fb75cce4975d",
+        "target_digest": "4374eb926468bde1656414287f3f1dda29259f955e36913d3eff819428f4e84d"
+      },
       "source": {
         "authors": [
           "Piotr Miska",
@@ -35,7 +59,7 @@
         "revision": "e5c69c27d901bdd9f60e72c4e8a59565ea520222",
         "sha256": "85235f35abeaf1fdc5c0173c7b2fc77ee3d180408ad21842e673fb75cce4975d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4374eb926468bde1656414287f3f1dda29259f955e36913d3eff819428f4e84d"
     }
   }
