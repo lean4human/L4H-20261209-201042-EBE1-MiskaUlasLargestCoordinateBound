@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length four is included. Lengths below four lie outside this clause as printed, and zero-valued coordinates cannot satisfy the positivity assumption.",
+      "clause": "length-positive-ordered-tuple",
+      "conclusion": "For each tuple in this domain satisfying the common-value equations, the required conclusion bounds its last entry. A monotone tuple has its maximum at that entry.",
+      "definitions": "Section 1, pp. 1–2 introduces positive integer coordinates and orders the solution sequence by adjacent inequalities. The finite index type labels exactly n coordinates.",
+      "dependencies": "The finite type Fin n and standard Monotone on its order express the n ordered coordinate positions. Naturals with strict positivity give the positive integers of the paper.",
+      "hypotheses": "The hypothesis 4 ≤ n gives precisely the stated length range. The pointwise positivity and Monotone hypotheses implement 1 ≤ x₁ ≤ … ≤ xₙ and permit equal entries.",
+      "nonvacuity": "At n = 4 the tuple (4,4,4,4) is positive and nondecreasing, with four triple products of 64 and total product 256, so it satisfies the equation.",
+      "quantifiers": "Conjecture 4.8 starts with n in N at least four and applies to an arbitrary solution tuple. The Lean binders universally quantify every such length and every function Fin n → ℕ.",
+      "scope_and_credit": "The universal domain follows Piotr Miska and Maciej Ulas, arXiv:2203.03942v1, §1 pp. 1–2 and Conjecture 4.8 p. 16. The entry addresses the coordinate clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length four the degree-three sum contains four terms. With repeated coordinate values distinct positions remain distinct indices, preserving their multiplicities in the sum.",
+      "clause": "symmetric-polynomial-definition",
+      "conclusion": "Evaluating degree three yields the sum of all distinct-index triple products, and degree n yields the product of all coordinates, exactly the two quantities identified in the manuscript.",
+      "definitions": "Section 1 p. 1 defines the elementary symmetric polynomial by summing products over strictly increasing indices. Mathlib MvPolynomial.esymm enumerates the subsets of the given degree and eval X substitutes the n coordinates.",
+      "dependencies": "Mathlib.RingTheory.MvPolynomial.Symmetric.Defs supplies esymm on the finite variable type. Evaluation at X gives the natural-valued symmetric sums used by the target.",
+      "hypotheses": "The coordinates are indexed by Fin n and valued in ℕ, with n ≥ 4 ensuring the degree-three sum and the full-degree product fall inside the defined range.",
+      "nonvacuity": "For (4,4,4,4) the four distinct-index triples have equal numerical product 64 and the single degree-four term has value 256; both evaluated sums are defined and equal.",
+      "quantifiers": "The manuscript describes the elementary symmetric sum for each index j from one through n. The target uses degrees three and n for arbitrary tuples of length n.",
+      "scope_and_credit": "The symmetric-polynomial definition is from the paper §1 p. 1, and its ordered coordinate convention from §1 p. 2. The third-degree equation is the one introduced in Conjecture 4.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 both degrees are valid and different. Although m may range over zero, the positivity of all entries forces the full product and hence any admissible m to be positive.",
+      "clause": "common-value",
+      "conclusion": "Under the common-value hypothesis the target asserts the quartic upper bound on the largest coordinate; the actual value m remains universally bound.",
+      "definitions": "The third elementary symmetric sum and the full product are the two MvPolynomial.esymm evaluations at the same coordinate function X.",
+      "dependencies": "Natural-number polynomial evaluation preserves the integer equality of the paper. The two implications in the target preserve both separate equalities through the universal quantifiers.",
+      "hypotheses": "Both displayed equalities are required simultaneously, namely m equals the degree-three evaluation and m equals the degree-n evaluation. This enforces the chain of equalities as printed.",
+      "nonvacuity": "Choosing n = 4, all coordinates equal to 4 and m = 256 satisfies both equations by direct evaluation. Thus there are admissible values of the common parameter.",
+      "quantifiers": "For every permitted length and tuple, Lean quantifies m over all natural numbers. This is the common value m in the source, where N denotes nonnegative integers.",
+      "scope_and_credit": "Conjecture 4.8 p. 16 attributes the shared third-degree equation to Miska and Ulas. The source title concerns degree two, while the conjecture itself explicitly uses degree three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 4 the polynomial quotient is 42. The cast to ℚ ensures exact division and signed subtraction at all lengths, so there is no natural-number truncation.",
+      "clause": "largest-coordinate-quartic",
+      "conclusion": "The comparison is ≤ in ℚ. Multiplying by 1/12 in ℚ gives the printed quotient with coefficients 27, −190, 471, −500 and 216 in descending degrees four through zero.",
+      "definitions": "Position n − 1 of the zero-based Fin n indexing is the coordinate xₙ in the paper. Positivity of n follows from 4 ≤ n, which gives a valid last index.",
+      "dependencies": "Mathlib supplies rational arithmetic and the Fin index. The imported pinned TrureTuring endpoint largest_coordinate_le has the same binders and conclusion, covering lengths 4–33 and ≥34.",
+      "hypotheses": "The conclusion follows under precisely the positivity, monotonicity and common-value assumptions in the manuscript and the paper. The sibling product bound is a separate assertion.",
+      "nonvacuity": "The ordered solution (4,4,4,4) at length four has common value 256 and largest coordinate 4, which lies below 42. The hypotheses therefore describe actual solutions.",
+      "quantifiers": "The upper bound is required for every n ≥ 4, every positive nondecreasing n-tuple, and every common value satisfying the two equalities, with no restriction to a particular family.",
+      "scope_and_credit": "Miska and Ulas proposed the second inequality of Conjecture 4.8 on p. 16 of arXiv v1. The separate product inequality is recorded under its own problem ID. The pinned TrureTuring theorem supplies the coordinate proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f74abfb9a3b88e930d7b1f474a10fa6a7af647e945582fb19df0a6a761af5ac",
+  "repository": "lean4human/L4H-20261209-201042-EBE1-MiskaUlasLargestCoordinateBound",
+  "reviewer_operation": "site-review-y_sE0AbfVl1YgQIIPTYonJ7tIl2k5UBNiQibBalkT34",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen title and source identify exactly the second inequality of Conjecture 4.8 on p. 16 of arXiv:2203.03942v1, with the symmetric polynomial definition on p. 1 and the ordered positive tuple convention on p. 2. The four anchored clauses account for the complete domain, both common-value equations, the definition of the evaluated sums and every coefficient, sign, exponent and divisor in the last-coordinate conclusion. The first inequality has a separately numbered target. Both decoded languages and the frozen manuscript agree, and the upstream theorem has the identical quantified statement.",
+  "source_digest": "85235f35abeaf1fdc5c0173c7b2fc77ee3d180408ad21842e673fb75cce4975d",
+  "target_id": "proposition"
+}
